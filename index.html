@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light" data-brand="mago">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Go! · Prototipos</title>
+    <title>MAGO · Prototipos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,103 +12,197 @@
     />
     <style>
       :root {
-        --bg: #f6f7f9;
-        --card: #ffffff;
-        --text: #111827;
-        --muted: #6b7280;
-        --border: #e5e7eb;
-        --accent: #2563eb;
-        --accent-soft: #eff6ff;
+        --primary-100: #f1f9ec;
+        --primary-200: #e3f3d8;
+        --primary-300: #d6ecc5;
+        --primary-400: #add989;
+        --primary-500: #92cb5d;
+        --primary-600: #76bd1d;
+        --primary-800: #385d09;
+        --primary-900: #294705;
+        --primary-main: #568c13;
+
+        --text-high: #141a1f;
+        --text-medium: #3e5060;
+        --text-low: #94a3b8;
+
+        --surface-paper: #ffffff;
+        --surface-secondary: #f1f5f9;
+        --border-default: #cbd5e1;
+        --shadow-sm: 0 6px 12px 0 #94a3b826;
+        --shadow-md: 0 10px 20px 0 #94a3b833;
       }
+
       * {
         box-sizing: border-box;
       }
+
       body {
         margin: 0;
         font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: var(--bg);
-        color: var(--text);
+        background: var(--surface-secondary);
+        color: var(--text-high);
         line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
       }
+
+      .topbar {
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-main) 0%, var(--primary-600) 60%, var(--primary-400) 100%);
+      }
+
       main {
-        max-width: 880px;
+        max-width: 920px;
         margin: 0 auto;
-        padding: 48px 20px 64px;
+        padding: 44px 20px 64px;
       }
+
       header {
         margin-bottom: 32px;
+        padding: 24px;
+        background: var(--surface-paper);
+        border: 1px solid var(--border-default);
+        border-radius: 16px;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
       }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--primary-100);
+        color: var(--primary-main);
+        border: 1px solid var(--primary-300);
+      }
+
       h1 {
-        margin: 0 0 8px;
-        font-size: 28px;
+        margin: 0;
+        font-size: 24px;
         font-weight: 700;
         letter-spacing: -0.02em;
+        color: var(--text-high);
       }
+
       header p {
         margin: 0;
-        color: var(--muted);
-        font-size: 15px;
+        color: var(--text-medium);
+        font-size: 14px;
       }
+
       .grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
         gap: 16px;
       }
+
       a.card {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 12px;
+        gap: 14px;
         padding: 20px;
-        background: var(--card);
-        border: 1px solid var(--border);
+        background: var(--surface-paper);
+        border: 1px solid var(--border-default);
         border-radius: 12px;
         text-decoration: none;
         color: inherit;
+        box-shadow: var(--shadow-sm);
         transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
       }
+
       a.card:hover {
-        border-color: var(--accent);
-        box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+        border-color: var(--primary-600);
+        box-shadow: var(--shadow-md);
         transform: translateY(-2px);
       }
+
+      a.card:focus-visible {
+        outline: 2px solid var(--primary-600);
+        outline-offset: 2px;
+      }
+
       .badge {
         display: inline-block;
-        align-self: flex-start;
-        padding: 2px 8px;
+        padding: 3px 9px;
+        margin-bottom: 10px;
         font-size: 11px;
         font-weight: 600;
-        border-radius: 999px;
-        background: var(--accent-soft);
-        color: var(--accent);
+        border-radius: 9999px;
+        background: var(--primary-100);
+        color: var(--primary-main);
+        border: 1px solid var(--primary-300);
       }
+
       .card h2 {
         margin: 0 0 6px;
         font-size: 17px;
         font-weight: 600;
+        color: var(--text-high);
       }
+
       .card p {
         margin: 0;
         font-size: 14px;
-        color: var(--muted);
+        color: var(--text-medium);
       }
+
       .link-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
         font-size: 13px;
         font-weight: 600;
-        color: var(--accent);
+        color: var(--primary-main);
+      }
+
+      a.card:hover .link-hint {
+        color: var(--primary-800);
       }
     </style>
   </head>
   <body>
+    <div class="topbar"></div>
     <main>
       <header>
-        <h1>Go! / MAGO · Prototipos</h1>
-        <p>Índice de prototipos interactivos publicados con GitHub Pages.</p>
+        <div class="brand">
+          <div class="brand-row">
+            <svg width="96" height="25" viewBox="0 0 107 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MAGO">
+              <path d="M106.621 6.91674C106.059 4.83996 104.954 3.22754 103.308 2.08084C101.662 0.934146 99.5463 0.36012 96.9618 0.36012C94.3773 0.36012 91.9724 0.934146 89.7471 2.08084C87.5218 3.22754 85.6151 4.83996 84.0245 6.91674C83.0738 8.1582 82.2812 9.52964 81.6493 11.031L83.2413 11.0405L82.6755 13.3366L80.5299 22.0431C81.1159 23.8464 82.1664 25.2639 83.6788 26.2982C85.3383 27.4327 87.4921 28 90.1387 28C92.7853 28 95.1591 27.4327 97.3709 26.2982C99.5814 25.1637 101.473 23.5635 103.044 21.4989C104.614 19.4343 105.743 17.0136 106.43 14.2356C107.119 11.4331 107.182 8.99352 106.621 6.91674ZM98.5714 14.3479C98.1015 16.2812 97.506 17.8232 96.7835 18.9699C96.0611 20.1166 95.255 20.9411 94.3665 21.4434C93.4766 21.9457 92.5382 22.1961 91.5484 22.1961C90.5586 22.1961 89.7606 21.9457 89.1165 21.4434C88.471 20.9411 88.0686 20.1166 87.9066 18.9699C87.7432 17.8232 87.8971 16.2812 88.3671 14.3479C89.1246 11.3465 90.1414 9.2318 91.4147 8.00522C92.6894 6.77729 94.0613 6.16265 95.5332 6.16265C96.5108 6.16265 97.3169 6.42936 97.9529 6.96277C98.5876 7.49618 98.9778 8.36128 99.1223 9.55807C99.2681 10.7549 99.0845 12.351 98.5714 14.3479Z" fill="#141A1F"/>
+              <path d="M80.8715 12.8899L78.5138 22.4533L78.0831 24.1957L77.7023 25.7405L77.2567 27.5411H72.5428L73.3503 24.1565C72.7899 24.6127 72.1377 25.1001 71.3936 25.6173C70.6496 26.1358 69.7584 26.5771 68.7214 26.94C67.6843 27.3041 66.434 27.4855 64.9716 27.4855C64.819 27.4855 64.6677 27.4828 64.5179 27.4788C64.4436 27.4774 64.3693 27.4747 64.2951 27.4707C64.2208 27.4679 64.1479 27.4639 64.075 27.4598C64.0182 27.4571 63.9629 27.4531 63.9075 27.449C63.79 27.4409 63.6726 27.4314 63.5564 27.4206C63.4052 27.4057 63.2553 27.3894 63.1081 27.3691C63.0447 27.361 62.9826 27.3529 62.9204 27.3434C62.9029 27.3407 62.8853 27.338 62.8678 27.3366C62.8016 27.3258 62.7368 27.315 62.672 27.3041C62.5991 27.2933 62.5289 27.2798 62.4573 27.2662C62.1737 27.2134 61.8983 27.1511 61.6309 27.078C61.5634 27.0604 61.4972 27.0415 61.4311 27.0225C61.3865 27.0104 61.3419 26.9968 61.2974 26.9833C61.2501 26.9684 61.2028 26.9535 61.1556 26.9386C60.2549 26.6529 59.4461 26.2495 58.7304 25.7323C57.1276 24.5734 56.0568 22.9624 55.5167 20.8964C54.9779 18.8332 55.0468 16.4491 55.7246 13.7455C55.8678 13.1769 56.0285 12.6232 56.2107 12.0843C56.227 12.1507 56.2432 12.2156 56.2594 12.2806C57.1965 16.0145 58.8803 18.2064 60.633 19.483C60.633 19.483 60.7383 19.5629 60.9328 19.6929C61.2042 19.8743 61.4756 20.034 61.7457 20.1762C61.7767 20.1924 61.8064 20.2087 61.8375 20.2249C63.5173 21.1117 66.6878 22.2679 69.6545 20.4659C69.6545 20.4659 69.6545 20.4655 69.6545 20.4646C69.7058 20.4361 69.7557 20.4063 69.8043 20.3766C70.1986 20.1342 70.5443 19.8648 70.8468 19.567C70.8724 19.5412 70.8981 19.5155 70.9224 19.4898L70.9291 19.483C70.9291 19.483 70.9345 19.4776 70.9372 19.4749C71.0223 19.395 71.7069 18.7222 72.0999 17.6892H67.4629L68.6674 12.8154L75.9091 12.8601L77.1649 12.8668L78.4261 12.8763L80.8701 12.8899H80.8715Z" fill="#76BD1D"/>
+              <path d="M81.0794 5.05792C80.5028 3.56058 79.4712 2.34213 77.9859 1.40528C76.5005 0.468427 74.5723 0 72.1984 0C69.6517 0 67.2644 0.572672 65.0337 1.71937C62.803 2.86607 60.8815 4.47848 59.2692 6.55662C58.5873 7.43526 57.9878 8.37617 57.4719 9.37936L58.0175 11.647C58.7642 14.7554 60.128 16.9635 62.0711 18.2118C62.5072 18.4934 62.9474 18.7073 63.3714 18.8684C63.254 18.4934 63.177 18.0656 63.1365 17.5809C63.0541 16.5763 63.2135 15.2536 63.6158 13.6128C64.0939 11.689 64.7055 10.17 65.4509 9.05309C66.1976 7.93753 67.0105 7.14283 67.8923 6.66763C68.774 6.19379 69.6571 5.95552 70.5429 5.95552C71.3788 5.95552 72.0458 6.12475 72.5428 6.46456C73.0383 6.80302 73.3651 7.2755 73.6109 7.84276C74.1726 9.14244 74.1375 10.2594 74.1186 10.9864L75.9212 10.9972L77.1797 11.004L78.4382 11.0121L80.8823 11.027H81.2253C81.5979 9.35093 81.6452 6.52954 81.0794 5.05792Z" fill="#141A1F"/>
+              <path d="M29.1901 27.4686L41.7075 0.746667H48.9695L55.2525 27.4686H48.212L47.0723 22.2943H38.7044L36.3063 27.4686H29.1915H29.1901ZM40.9216 16.1587H46.1568L44.5661 7.62144L40.9216 16.1587Z" fill="#141A1F"/>
+              <path d="M0 27.541L6.57872 0.81907H17.1773L17.4514 17.1179L25.7855 0.81907H36.3099L29.7676 27.541H22.6164L27.3708 8.17445L17.4555 27.541H12.3135L11.907 8.17445L7.13369 27.541H0Z" fill="#141A1F"/>
+            </svg>
+            <span class="brand-pill">Prototipos</span>
+          </div>
+          <p>Índice de prototipos interactivos de producto publicados en GitHub Pages.</p>
+        </div>
       </header>
+
       <section class="grid">
         <a class="card" href="./go-configuracion-evidencias/">
           <div>
-            <span class="badge">MAGO</span>
+            <span class="badge">Backoffice</span>
             <h2>Configuración · Fotos de entrega</h2>
             <p>Flujo para activar y configurar tipos de evidencias y fotos de entrega por cliente.</p>
           </div>
@@ -117,7 +211,7 @@
 
         <a class="card" href="./go-control-manifiestos/">
           <div>
-            <span class="badge">MAGO</span>
+            <span class="badge">Depósito</span>
             <h2>Control de manifiestos</h2>
             <p>Flujo de escaneo y control de manifiestos y contenedores.</p>
           </div>
@@ -126,7 +220,7 @@
 
         <a class="card" href="./go-reverificacion/">
           <div>
-            <span class="badge">Go!</span>
+            <span class="badge">Depósito</span>
             <h2>Control de carga y Reverificación</h2>
             <p>Listado de lotes, escaneo de órdenes y resumen de reverificación.</p>
           </div>
@@ -135,7 +229,7 @@
 
         <a class="card" href="./go-whatsapp-notificaciones/">
           <div>
-            <span class="badge">Go!</span>
+            <span class="badge">Notificaciones</span>
             <h2>Notificaciones WhatsApp por País</h2>
             <p>Configuración de eventos y plantillas de WhatsApp según país.</p>
           </div>
