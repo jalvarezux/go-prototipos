@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Go! · Prototipos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --accent: #2563eb;
+        --accent-soft: #eff6ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      main {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 48px 20px 64px;
+      }
+      header {
+        margin-bottom: 32px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      a.card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 20px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+      }
+      a.card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+        transform: translateY(-2px);
+      }
+      .badge {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 2px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .link-hint {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Go! / MAGO · Prototipos</h1>
+        <p>Índice de prototipos interactivos publicados con GitHub Pages.</p>
+      </header>
+      <section class="grid">
+        <a class="card" href="./go-configuracion-evidencias/">
+          <div>
+            <span class="badge">MAGO</span>
+            <h2>Configuración · Fotos de entrega</h2>
+            <p>Flujo para activar y configurar tipos de evidencias y fotos de entrega por cliente.</p>
+          </div>
+          <span class="link-hint">Abrir prototipo →</span>
+        </a>
+
+        <a class="card" href="./go-control-manifiestos/">
+          <div>
+            <span class="badge">MAGO</span>
+            <h2>Control de manifiestos</h2>
+            <p>Flujo de escaneo y control de manifiestos y contenedores.</p>
+          </div>
+          <span class="link-hint">Abrir prototipo →</span>
+        </a>
+
+        <a class="card" href="./go-reverificacion/">
+          <div>
+            <span class="badge">Go!</span>
+            <h2>Control de carga y Reverificación</h2>
+            <p>Listado de lotes, escaneo de órdenes y resumen de reverificación.</p>
+          </div>
+          <span class="link-hint">Abrir prototipo →</span>
+        </a>
+
+        <a class="card" href="./go-whatsapp-notificaciones/">
+          <div>
+            <span class="badge">Go!</span>
+            <h2>Notificaciones WhatsApp por País</h2>
+            <p>Configuración de eventos y plantillas de WhatsApp según país.</p>
+          </div>
+          <span class="link-hint">Abrir prototipo →</span>
+        </a>
+      </section>
+    </main>
+  </body>
+</html>
