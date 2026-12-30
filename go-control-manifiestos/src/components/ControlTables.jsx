@@ -28,10 +28,6 @@ export function StatusPill({ status, partialDetail }) {
 
 export default function ControlTables({
   rows, // [{ kind: "macro"|"container", item, matchingChildIds?: string[], allChildrenCount?: number, confirmedChildren?: number, totalPackages?: number }]
-  totalContainersCount,
-  totalUnitsCount,
-  macrosCount,
-  looseCount,
   searchQuery,
   onSearchChange,
   statusFilter,
@@ -44,17 +40,9 @@ export default function ControlTables({
     <div className="w-full lg:flex-1 min-w-0 bg-[var(--surface-paper)] rounded-[var(--radius-outer-surface)] px-[16px] pt-[14px] pb-[16px] flex flex-col gap-[14px]">
       {/* Unified Header */}
       <div className="flex flex-wrap items-center justify-between gap-[10px] pb-[10px] border-b border-[var(--border-divider)]">
-        <div className="flex items-center gap-[8px] flex-wrap">
-          <h2 className="m-0 text-[15px] leading-[20px] font-semibold text-[var(--text-high)]">
-            Listado de control
-          </h2>
-          <span className="h-[20px] min-w-[20px] px-[7px] rounded-full inline-flex items-center justify-center text-[12px] font-semibold leading-[16px] bg-[var(--primary-main)] text-white">
-            {totalContainersCount} cont.
-          </span>
-          <span className="text-[12px] leading-[16px] text-[var(--text-medium)]">
-            {totalUnitsCount} unidades ({macrosCount} macros · {looseCount} sueltos)
-          </span>
-        </div>
+        <h2 className="m-0 text-[15px] leading-[20px] font-semibold text-[var(--text-high)]">
+          Listado de control
+        </h2>
       </div>
 
       {/* Filters + Search */}

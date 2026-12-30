@@ -439,10 +439,6 @@ export default function App() {
           <div className="flex flex-col lg:flex-row gap-[24px] items-start w-full flex-1 min-w-0">
             <ControlTables
               rows={unifiedRows}
-              totalContainersCount={containers.length}
-              totalUnitsCount={macros.length + looseContainers.length}
-              macrosCount={macros.length}
-              looseCount={looseContainers.length}
               searchQuery={tableSearch}
               onSearchChange={setTableSearch}
               statusFilter={statusFilter}
