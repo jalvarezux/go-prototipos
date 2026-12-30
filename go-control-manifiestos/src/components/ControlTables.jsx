@@ -1,5 +1,6 @@
 import React from "react";
 import { Search, X } from "lucide-react";
+import iconCheckSvg from "../assets/icon-check.svg";
 import iconContainerSvg from "../assets/icon-container.svg";
 import iconPackageSvg from "../assets/icon-package.svg";
 
@@ -110,13 +111,20 @@ export default function ControlTables({
                 onClick={() => onToggleStatusFilter(chip.key)}
                 aria-pressed={active}
                 className={[
-                  "h-[36px] px-[12px] rounded-full border text-[14px] leading-[18px] transition-colors inline-flex items-center justify-center",
+                  "h-[36px] p-[8px] rounded-[100px] border text-[14px] leading-[18px] font-normal transition-colors inline-flex items-center justify-center",
                   active
-                    ? "bg-[var(--primary-100)] border-[var(--primary-main)] text-[var(--primary-900)] font-medium"
-                    : "bg-[var(--surface-paper)] border-[var(--border-default)] text-[var(--text-medium)] font-normal hover:bg-[var(--surface-secondary)]",
+                    ? "bg-[var(--switch-active)] border-transparent text-[var(--palette-light-neutral-white)]"
+                    : "bg-transparent border-[var(--border-default)] text-[var(--text-medium)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-hover-focus)]",
                 ].join(" ")}
               >
-                {chip.label}
+                {active && (
+                  <img
+                    src={iconCheckSvg}
+                    alt=""
+                    className="w-[18px] h-[18px] shrink-0"
+                  />
+                )}
+                <span className="px-[4px] whitespace-nowrap">{chip.label}</span>
               </button>
             );
           })}
