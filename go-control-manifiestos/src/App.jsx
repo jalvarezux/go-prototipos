@@ -452,7 +452,6 @@ export default function App() {
               selectedManifestId={selectedManifestId}
               onClearManifestFilter={() => setSelectedManifestId(null)}
               onOpenMacro={(macroId) => setOpenMacroId(macroId)}
-              onQuickScanCode={handleScan}
             />
 
             <ManifestsPanel
@@ -497,7 +496,6 @@ export default function App() {
         macro={openMacro}
         containers={openMacroContainers}
         highlightQuery={effectiveQuery}
-        onQuickScanCode={handleScan}
         onClose={() => setOpenMacroId(null)}
       />
 

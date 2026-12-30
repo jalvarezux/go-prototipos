@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { ScanLine, X } from "lucide-react";
+import { X } from "lucide-react";
 import { StatusPill } from "./ControlTables.jsx";
 import iconPackageSvg from "../assets/icon-package.svg";
 
@@ -7,7 +7,6 @@ export default function MacroDetailModal({
   macro,
   containers,
   highlightQuery = "",
-  onQuickScanCode,
   onClose,
 }) {
   useEffect(() => {
@@ -100,22 +99,9 @@ export default function MacroDetailModal({
                         ].join(" ")}
                       >
                         <td className="px-[16px]">
-                          <div className="flex items-center justify-between gap-[8px]">
-                            <span className="text-[14px] leading-[18px] font-semibold text-[var(--text-high)]">
-                              {c.id}
-                            </span>
-                            {onQuickScanCode && (
-                              <button
-                                type="button"
-                                onClick={() => onQuickScanCode(c.id)}
-                                title={`Escanear ${c.id}`}
-                                aria-label={`Escanear ${c.id}`}
-                                className="opacity-0 group-hover:opacity-100 focus:opacity-100 w-[26px] h-[26px] rounded-[6px] inline-flex items-center justify-center text-[var(--text-medium)] hover:text-[var(--primary-main)] hover:bg-[var(--primary-100)] transition-all shrink-0"
-                              >
-                                <ScanLine size={14} />
-                              </button>
-                            )}
-                          </div>
+                          <span className="text-[14px] leading-[18px] font-semibold text-[var(--text-high)]">
+                            {c.id}
+                          </span>
                         </td>
                         <td className="px-[12px] text-center">
                           <StatusPill status={c.status} />

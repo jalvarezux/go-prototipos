@@ -1,5 +1,5 @@
 import React from "react";
-import { Eye, ScanLine, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import iconContainerSvg from "../assets/icon-container.svg";
 import iconPackageSvg from "../assets/icon-package.svg";
 
@@ -38,7 +38,6 @@ export default function ControlTables({
   selectedManifestId,
   onClearManifestFilter,
   onOpenMacro,
-  onQuickScanCode,
 }) {
   return (
     <div className="w-full lg:flex-1 min-w-0 bg-[var(--surface-paper)] rounded-[var(--radius-outer-surface)] px-[16px] pt-[14px] pb-[16px] flex flex-col gap-[14px]">
@@ -214,38 +213,23 @@ export default function ControlTables({
                       ].join(" ")}
                     >
                       <td className="pl-[12px] pr-[6px] py-[8px]">
-                        <div className="flex items-center justify-between gap-[6px]">
-                          <div className="min-w-0">
-                            <div className="text-[13px] min-[1400px]:text-[14px] leading-[18px] font-semibold text-[var(--text-high)] group-hover:text-[var(--primary-main)] transition-colors whitespace-nowrap">
-                              {macro.id}
-                            </div>
-                            <div className="text-[12px] leading-[16px] text-[var(--text-medium)] whitespace-nowrap">
-                              {macro.manifestShort}
-                            </div>
-                            {matchingChildIds.length > 0 && (
-                              <div className="mt-[4px]">
-                                <span className="inline-flex items-center px-[6px] py-[1px] rounded-[4px] bg-[var(--palette-light-yellow-100)] border border-[var(--palette-light-yellow-300)] text-[11px] leading-[15px] font-medium text-[var(--palette-light-yellow-1000)]">
-                                  Incluye: {matchingChildIds[0]}
-                                  {matchingChildIds.length > 1
-                                    ? ` (+${matchingChildIds.length - 1})`
-                                    : ""}
-                                </span>
-                              </div>
-                            )}
+                        <div className="min-w-0">
+                          <div className="text-[13px] min-[1400px]:text-[14px] leading-[18px] font-semibold text-[var(--text-high)] group-hover:text-[var(--primary-main)] transition-colors whitespace-nowrap">
+                            {macro.id}
                           </div>
-
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onQuickScanCode(macro.id);
-                            }}
-                            title={`Escanear ${macro.id}`}
-                            aria-label={`Escanear ${macro.id}`}
-                            className="hidden group-hover:inline-flex focus:inline-flex w-[24px] h-[24px] rounded-[6px] items-center justify-center text-[var(--text-medium)] hover:text-[var(--primary-main)] hover:bg-[var(--primary-100)] transition-all shrink-0"
-                          >
-                            <ScanLine size={14} />
-                          </button>
+                          <div className="text-[12px] leading-[16px] text-[var(--text-medium)] whitespace-nowrap">
+                            {macro.manifestShort}
+                          </div>
+                          {matchingChildIds.length > 0 && (
+                            <div className="mt-[4px]">
+                              <span className="inline-flex items-center px-[6px] py-[1px] rounded-[4px] bg-[var(--palette-light-yellow-100)] border border-[var(--palette-light-yellow-300)] text-[11px] leading-[15px] font-medium text-[var(--palette-light-yellow-1000)]">
+                                Incluye: {matchingChildIds[0]}
+                                {matchingChildIds.length > 1
+                                  ? ` (+${matchingChildIds.length - 1})`
+                                  : ""}
+                              </span>
+                            </div>
+                          )}
                         </div>
                       </td>
 
@@ -286,24 +270,8 @@ export default function ControlTables({
                         </span>
                       </td>
 
-                      <td className="pl-[6px] pr-[12px] text-center whitespace-nowrap">
-                        <div className="inline-flex items-center justify-center gap-[6px]">
-                          <span className="text-[12px] leading-[16px] text-[var(--text-medium)]">
-                            {macro.controlledAt}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onOpenMacro(macro.id);
-                            }}
-                            title={`Ver contenedores de ${macro.id}`}
-                            aria-label={`Ver contenedores de ${macro.id}`}
-                            className="w-[24px] h-[24px] rounded-[6px] inline-flex items-center justify-center text-[var(--text-low)] group-hover:text-[var(--primary-main)] hover:bg-[var(--surface-tertiary)] transition-colors"
-                          >
-                            <Eye size={14} />
-                          </button>
-                        </div>
+                      <td className="pl-[6px] pr-[12px] text-center text-[12px] leading-[16px] text-[var(--text-medium)] whitespace-nowrap">
+                        {macro.controlledAt}
                       </td>
                     </tr>
                   );
