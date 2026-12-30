@@ -25,22 +25,6 @@ export function StatusPill({ status, partialDetail }) {
   );
 }
 
-function TypeBadge({ kind }) {
-  const isMacro = kind === "macro";
-  return (
-    <span
-      className={[
-        "inline-flex items-center px-[5px] py-[0.5px] rounded-[4px] text-[10px] leading-[14px] font-semibold tracking-[0.02em] uppercase shrink-0",
-        isMacro
-          ? "bg-[var(--palette-light-neutral-200)] text-[var(--palette-light-neutral-700)]"
-          : "bg-[var(--surface-secondary)] text-[var(--text-medium)] border border-[var(--border-default)]",
-      ].join(" ")}
-    >
-      {isMacro ? "Macro" : "Suelto"}
-    </span>
-  );
-}
-
 export default function ControlTables({
   rows, // [{ kind: "macro"|"container", item, matchingChildIds?: string[], allChildrenCount?: number, confirmedChildren?: number, totalPackages?: number }]
   totalContainersCount,
@@ -171,33 +155,20 @@ export default function ControlTables({
                       <tr
                         key={c.id}
                         className={[
-                          "h-[56px] border-t border-[var(--border-default)] transition-colors group",
+                          "h-[56px] border-t border-[var(--border-default)]",
                           c.justConfirmed
-                            ? "bg-[#f1f9ec59] hover:bg-[#f1f9ec99]"
-                            : "bg-[var(--surface-paper)] hover:bg-[var(--surface-secondary)]/50",
+                            ? "bg-[#f1f9ec59]"
+                            : "bg-[var(--surface-paper)]",
                         ].join(" ")}
                       >
                         <td className="pl-[12px] pr-[6px] py-[8px]">
-                          <div className="flex items-center justify-between gap-[6px]">
-                            <div className="min-w-0">
-                              <div className="text-[13px] min-[1400px]:text-[14px] leading-[18px] font-semibold text-[var(--text-high)] whitespace-nowrap">
-                                {c.id}
-                              </div>
-                              <div className="flex items-center gap-[5px] text-[12px] leading-[16px] text-[var(--text-medium)] whitespace-nowrap">
-                                <TypeBadge kind="container" />
-                                <span>{c.manifestShort}</span>
-                              </div>
+                          <div className="min-w-0">
+                            <div className="text-[13px] min-[1400px]:text-[14px] leading-[18px] font-semibold text-[var(--text-high)] whitespace-nowrap">
+                              {c.id}
                             </div>
-
-                            <button
-                              type="button"
-                              onClick={() => onQuickScanCode(c.id)}
-                              title={`Escanear ${c.id}`}
-                              aria-label={`Escanear ${c.id}`}
-                              className="hidden group-hover:inline-flex focus:inline-flex w-[24px] h-[24px] rounded-[6px] items-center justify-center text-[var(--text-medium)] hover:text-[var(--primary-main)] hover:bg-[var(--primary-100)] transition-all shrink-0"
-                            >
-                              <ScanLine size={14} />
-                            </button>
+                            <div className="text-[12px] leading-[16px] text-[var(--text-medium)] whitespace-nowrap">
+                              {c.manifestShort}
+                            </div>
                           </div>
                         </td>
 
@@ -248,9 +219,8 @@ export default function ControlTables({
                             <div className="text-[13px] min-[1400px]:text-[14px] leading-[18px] font-semibold text-[var(--text-high)] group-hover:text-[var(--primary-main)] transition-colors whitespace-nowrap">
                               {macro.id}
                             </div>
-                            <div className="flex items-center gap-[5px] text-[12px] leading-[16px] text-[var(--text-medium)] whitespace-nowrap">
-                              <TypeBadge kind="macro" />
-                              <span>{macro.manifestShort}</span>
+                            <div className="text-[12px] leading-[16px] text-[var(--text-medium)] whitespace-nowrap">
+                              {macro.manifestShort}
                             </div>
                             {matchingChildIds.length > 0 && (
                               <div className="mt-[4px]">
