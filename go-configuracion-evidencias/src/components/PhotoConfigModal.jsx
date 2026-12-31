@@ -23,6 +23,7 @@ export default function PhotoConfigModal({
 }) {
   const isAdd = mode === "add";
   const isSetting = mode === "setting";
+  const alwaysRequired = Boolean(initialPhoto?.alwaysRequired);
 
   const availableOptions = useMemo(() => {
     return PHOTO_TYPE_CATALOG.map((item) => ({
@@ -49,7 +50,7 @@ export default function PhotoConfigModal({
     isAdd ? "all" : initialPhoto?.applyScope || "all"
   );
   const [allRequired, setAllRequired] = useState(() =>
-    isAdd ? false : Boolean(initialPhoto?.allRequired)
+    alwaysRequired ? true : isAdd ? false : Boolean(initialPhoto?.allRequired)
   );
   const [clientRules, setClientRules] = useState(() =>
     isAdd ? {} : { ...(initialPhoto?.clientRules || {}) }
@@ -138,7 +139,7 @@ export default function PhotoConfigModal({
       }
       return {
         ...prev,
-        [clientId]: "optional",
+        [clientId]: alwaysRequired ? "required" : "optional",
       };
     });
   };
@@ -153,7 +154,7 @@ export default function PhotoConfigModal({
       } else {
         for (const opt of autocompleteOptions) {
           if (!next[opt.id]) {
-            next[opt.id] = "optional";
+            next[opt.id] = alwaysRequired ? "required" : "optional";
           }
         }
       }
@@ -201,21 +202,25 @@ export default function PhotoConfigModal({
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!canSave) return;
-    const resolvedRules = applyScope === "custom" ? clientRules : {};
+    const rawRules = applyScope === "custom" ? clientRules : {};
+    const resolvedRules = alwaysRequired
+      ? Object.fromEntries(Object.keys(rawRules).map((k) => [k, "required"]))
+      : rawRules;
+    const resolvedAllRequired = alwaysRequired ? true : allRequired;
     if (isAdd) {
       onSave?.({
         typeId: selectedCatalogItem.typeId,
         title: selectedCatalogItem.title,
         description: selectedCatalogItem.description,
         applyScope,
-        allRequired,
+        allRequired: resolvedAllRequired,
         clientRules: resolvedRules,
       });
     } else if (isSetting) {
       onSave?.({
         id: initialPhoto.id,
         applyScope,
-        allRequired,
+        allRequired: resolvedAllRequired,
         clientRules: resolvedRules,
       });
     } else {
@@ -223,7 +228,7 @@ export default function PhotoConfigModal({
         id: initialPhoto.id,
         standardTypeId: selectedCatalogItem.typeId,
         applyScope,
-        allRequired,
+        allRequired: resolvedAllRequired,
         clientRules: resolvedRules,
       });
     }
@@ -255,9 +260,11 @@ export default function PhotoConfigModal({
                 : `Configurar ${initialPhoto?.title || "foto de entrega"}`}
             </h2>
             <p className="m-0 text-[14px] leading-[18px] text-[var(--text-medium)]">
-              {isSetting
-                ? "Define a qué clientes aplica esta configuración y si es requerida u opcional."
-                : "Define a qué clientes aplica esta evidencia y si es requerida u opcional."}
+              {alwaysRequired
+                ? "Define a qué clientes aplica esta configuración obligatoria."
+                : isSetting
+                  ? "Define a qué clientes aplica esta configuración y si es requerida u opcional."
+                  : "Define a qué clientes aplica esta evidencia y si es requerida u opcional."}
             </p>
           </div>
           <button
@@ -402,14 +409,16 @@ export default function PhotoConfigModal({
               </div>
 
               {applyScope === "all" ? (
-                <div className="pt-[2px]">
-                  <DSCheckbox
-                    checked={allRequired}
-                    label="Requerido"
-                    ariaLabel="Marcar requerido para todos los clientes"
-                    onChange={() => setAllRequired((v) => !v)}
-                  />
-                </div>
+                !alwaysRequired && (
+                  <div className="pt-[2px]">
+                    <DSCheckbox
+                      checked={allRequired}
+                      label="Requerido"
+                      ariaLabel="Marcar requerido para todos los clientes"
+                      onChange={() => setAllRequired((v) => !v)}
+                    />
+                  </div>
+                )
               ) : (
                 <>
                   {/* Search + Multi-select Dropdown to add/remove clients */}
@@ -519,7 +528,7 @@ export default function PhotoConfigModal({
                           Clientes agregados ({addedClients.length})
                         </span>
 
-                        {addedClients.length > 1 && (
+                        {!alwaysRequired && addedClients.length > 1 && (
                           <DSCheckbox
                             checked={summary.mode === "all-required"}
                             label="Todos requeridos"
@@ -558,17 +567,19 @@ export default function PhotoConfigModal({
                               </div>
 
                               <div className="flex items-center gap-[12px] shrink-0">
-                                <DSCheckbox
-                                  checked={isRequired}
-                                  label="Requerido"
-                                  ariaLabel={`Marcar requerido para ${client.name}`}
-                                  onChange={() =>
-                                    handleSetClientRequirement(
-                                      client.id,
-                                      isRequired ? "optional" : "required"
-                                    )
-                                  }
-                                />
+                                {!alwaysRequired && (
+                                  <DSCheckbox
+                                    checked={isRequired}
+                                    label="Requerido"
+                                    ariaLabel={`Marcar requerido para ${client.name}`}
+                                    onChange={() =>
+                                      handleSetClientRequirement(
+                                        client.id,
+                                        isRequired ? "optional" : "required"
+                                      )
+                                    }
+                                  />
+                                )}
 
                                 <button
                                   type="button"

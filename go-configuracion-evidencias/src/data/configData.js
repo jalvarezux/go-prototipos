@@ -134,7 +134,7 @@ export const INITIAL_CONFIG = {
   },
   deliveryRules: {
     idReceptor: { applyScope: "all", allRequired: false, clientRules: {} },
-    notaOtros: { applyScope: "all", allRequired: false, clientRules: {} },
+    notaOtros: { applyScope: "all", allRequired: true, clientRules: {} },
     otpCode: { applyScope: "all", allRequired: false, clientRules: {} },
     firmaDigital: { applyScope: "all", allRequired: false, clientRules: {} },
   },

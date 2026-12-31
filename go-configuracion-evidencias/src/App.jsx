@@ -312,9 +312,10 @@ export default function App() {
                   photo: {
                     id: key,
                     title,
+                    alwaysRequired: key === "notaOtros",
                     ...(draftConfig.deliveryRules?.[key] || {
                       applyScope: "all",
-                      allRequired: false,
+                      allRequired: key === "notaOtros",
                       clientRules: {},
                     }),
                   },
