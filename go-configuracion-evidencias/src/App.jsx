@@ -7,7 +7,7 @@ import {
   INITIAL_CONFIG,
   MAX_DELIVERY_PHOTOS,
   TOP_TABS,
-  areClientRulesEqual,
+  areScopeRulesEqual,
 } from "./data/configData.js";
 
 function cloneConfig(cfg) {
@@ -18,7 +18,12 @@ function countConfigChanges(saved, draft) {
   let count = 0;
 
   for (const key of Object.keys(saved.delivery)) {
-    if (saved.delivery[key] !== draft.delivery[key]) count += 1;
+    const toggleChanged = saved.delivery[key] !== draft.delivery[key];
+    const hasRule = Boolean(saved.deliveryRules?.[key]);
+    const ruleChanged =
+      hasRule &&
+      !areScopeRulesEqual(saved.deliveryRules[key], draft.deliveryRules[key]);
+    if (toggleChanged || ruleChanged) count += 1;
   }
   for (const key of Object.keys(saved.notDelivered)) {
     if (saved.notDelivered[key] !== draft.notDelivered[key]) count += 1;
@@ -38,17 +43,10 @@ function countConfigChanges(saved, draft) {
       count += 1;
     } else {
       const prev = savedById.get(p.id);
-      const prevScope = prev.applyScope || "all";
-      const nextScope = p.applyScope || "all";
-      const rulesChanged =
-        prevScope !== nextScope ||
-        (nextScope === "all"
-          ? Boolean(prev.allRequired) !== Boolean(p.allRequired)
-          : !areClientRulesEqual(prev.clientRules, p.clientRules));
       if (
         prev.enabled !== p.enabled ||
         (prev.standardTypeId || null) !== (p.standardTypeId || null) ||
-        rulesChanged
+        !areScopeRulesEqual(prev, p)
       ) {
         count += 1;
       }
@@ -193,6 +191,29 @@ export default function App() {
         }),
       }));
       setModalState(null);
+    } else if (modalState?.mode === "setting") {
+      const hasAnyRequired =
+        payload.applyScope === "all"
+          ? Boolean(payload.allRequired)
+          : Object.values(payload.clientRules || {}).some(
+              (v) => v === "required"
+            );
+      setDraftConfig((prev) => ({
+        ...prev,
+        delivery: {
+          ...prev.delivery,
+          [payload.id]: hasAnyRequired ? true : prev.delivery[payload.id],
+        },
+        deliveryRules: {
+          ...prev.deliveryRules,
+          [payload.id]: {
+            applyScope: payload.applyScope || "all",
+            allRequired: Boolean(payload.allRequired),
+            clientRules: payload.clientRules || {},
+          },
+        },
+      }));
+      setModalState(null);
     }
   };
 
@@ -285,6 +306,20 @@ export default function App() {
               onSelectSubTab={setActiveSubTab}
               config={draftConfig}
               onToggleDeliveryField={handleToggleDeliveryField}
+              onOpenConfigureDeliverySetting={(key, title) =>
+                setModalState({
+                  mode: "setting",
+                  photo: {
+                    id: key,
+                    title,
+                    ...(draftConfig.deliveryRules?.[key] || {
+                      applyScope: "all",
+                      allRequired: false,
+                      clientRules: {},
+                    }),
+                  },
+                })
+              }
               onTogglePhotoEnabled={handleTogglePhotoEnabled}
               onDeletePhoto={handleDeletePhoto}
               onOpenAddPhoto={() => setModalState({ mode: "add" })}

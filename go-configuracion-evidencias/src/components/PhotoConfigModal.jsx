@@ -15,13 +15,14 @@ import {
 } from "../data/configData.js";
 
 export default function PhotoConfigModal({
-  mode, // "add" | "edit"
-  initialPhoto, // present when mode === "edit"
+  mode, // "add" | "edit" | "setting"
+  initialPhoto, // present when mode === "edit" | "setting"
   existingTypeIds = [],
   onClose,
   onSave,
 }) {
   const isAdd = mode === "add";
+  const isSetting = mode === "setting";
 
   const availableOptions = useMemo(() => {
     return PHOTO_TYPE_CATALOG.map((item) => ({
@@ -210,6 +211,13 @@ export default function PhotoConfigModal({
         allRequired,
         clientRules: resolvedRules,
       });
+    } else if (isSetting) {
+      onSave?.({
+        id: initialPhoto.id,
+        applyScope,
+        allRequired,
+        clientRules: resolvedRules,
+      });
     } else {
       onSave?.({
         id: initialPhoto.id,
@@ -247,7 +255,9 @@ export default function PhotoConfigModal({
                 : `Configurar ${initialPhoto?.title || "foto de entrega"}`}
             </h2>
             <p className="m-0 text-[14px] leading-[18px] text-[var(--text-medium)]">
-              Define a qué clientes aplica esta evidencia y si para cada uno es requerida u opcional.
+              {isSetting
+                ? "Define a qué clientes aplica esta configuración y si es requerida u opcional."
+                : "Define a qué clientes aplica esta evidencia y si es requerida u opcional."}
             </p>
           </div>
           <button
@@ -263,8 +273,9 @@ export default function PhotoConfigModal({
         {/* Content */}
         <div className="p-[24px] bg-[var(--surface-paper)] flex flex-col gap-[16px]">
           <div className="border border-[var(--border-default)] rounded-[8px]">
-            {/* Row 1: Tipo de foto (add) or Nombre estándar (edit) */}
-            <div className="border-b border-[var(--border-default)] p-[20px] flex flex-col sm:flex-row sm:items-center justify-between gap-[12px]">
+            {/* Row 1: Tipo de foto (add) or Nombre estándar (edit), omitted for general delivery settings */}
+            {!isSetting && (
+              <div className="border-b border-[var(--border-default)] p-[20px] flex flex-col sm:flex-row sm:items-center justify-between gap-[12px]">
               <div className="flex flex-col gap-[4px] flex-1 min-w-0">
                 <div className="text-[14px] leading-[18px] font-semibold text-[var(--text-high)]">
                   {isAdd ? "Tipo de foto de entrega*" : "Nombre estándar"}
@@ -353,7 +364,8 @@ export default function PhotoConfigModal({
                   </div>
                 )}
               </div>
-            </div>
+              </div>
+            )}
 
             {/* Row 2: Aplicar a (Todos los clientes vs Solo algunos clientes) */}
             <div className="p-[20px] flex flex-col gap-[14px]">
@@ -362,7 +374,9 @@ export default function PhotoConfigModal({
                   Aplicar a
                 </div>
                 <p className="m-0 text-[13px] leading-[18px] text-[var(--text-medium)]">
-                  Por defecto, la evidencia aplica a todos los clientes.
+                  {isSetting
+                    ? "Por defecto, aplica a todos los clientes."
+                    : "Por defecto, la evidencia aplica a todos los clientes."}
                 </p>
               </div>
 

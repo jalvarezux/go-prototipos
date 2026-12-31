@@ -12,6 +12,7 @@ export default function DeliveryFormPanel({
   onSelectSubTab,
   config,
   onToggleDeliveryField,
+  onOpenConfigureDeliverySetting,
   onTogglePhotoEnabled,
   onOpenAddPhoto,
   onOpenEditPhoto,
@@ -19,7 +20,7 @@ export default function DeliveryFormPanel({
   onToggleTaxesField,
   onTogglePlanningField,
 }) {
-  const { delivery, photos, notDelivered, taxesAndFees, planning } = config;
+  const { delivery, deliveryRules, photos, notDelivered, taxesAndFees, planning } = config;
   const activePhotosCount = photos.filter((p) => p.enabled).length;
   const maxPhotosReached = photos.length >= MAX_DELIVERY_PHOTOS;
 
@@ -80,6 +81,13 @@ export default function DeliveryFormPanel({
                 title="Documento de identificación del receptor (ID)"
                 description="Define si es obligatorio solicitar identificación al receptor."
                 checked={delivery.idReceptor}
+                rules={deliveryRules?.idReceptor}
+                onConfigure={() =>
+                  onOpenConfigureDeliverySetting?.(
+                    "idReceptor",
+                    "Documento de identificación del receptor (ID)"
+                  )
+                }
                 onChange={(val) => onToggleDeliveryField("idReceptor", val)}
               />
 
@@ -87,6 +95,13 @@ export default function DeliveryFormPanel({
                 title="Nota de entrega obligatoria en “Otros”"
                 description='Exige una nota de texto cuando el cartero elige "Otros" en Persona que recibe.'
                 checked={delivery.notaOtros}
+                rules={deliveryRules?.notaOtros}
+                onConfigure={() =>
+                  onOpenConfigureDeliverySetting?.(
+                    "notaOtros",
+                    'Nota de entrega obligatoria en “Otros”'
+                  )
+                }
                 onChange={(val) => onToggleDeliveryField("notaOtros", val)}
               />
 
@@ -94,6 +109,13 @@ export default function DeliveryFormPanel({
                 title="Código de verificación (OTP / pickup code)"
                 description="Exige que el conductor solicite al receptor un código de verificación para confirmar la entrega."
                 checked={delivery.otpCode}
+                rules={deliveryRules?.otpCode}
+                onConfigure={() =>
+                  onOpenConfigureDeliverySetting?.(
+                    "otpCode",
+                    "Código de verificación (OTP / pickup code)"
+                  )
+                }
                 onChange={(val) => onToggleDeliveryField("otpCode", val)}
               />
 
@@ -145,104 +167,62 @@ export default function DeliveryFormPanel({
 
               {/* Nested Photo Types */}
               {delivery.fotosEntregaEnabled &&
-                photos.map((photo) => {
-                  const summary = summarizeClientRules(photo.clientRules);
-
-                  return (
-                    <div
-                      key={photo.id}
-                      className="bg-[var(--surface-secondary)] border-b border-[var(--border-default)] pl-[24px] sm:pl-[32px] pr-[16px] py-[16px] flex items-start sm:items-center justify-between gap-[12px]"
-                    >
-                      <div className="flex flex-col gap-[6px] flex-1 min-w-0">
-                        <div className="flex items-center gap-[8px] flex-wrap">
-                          <span className="text-[14px] leading-[18px] font-semibold text-[var(--text-high)]">
-                            {photo.title}
-                          </span>
-                        </div>
-
-                        <div className="text-[14px] leading-[18px] text-[var(--text-medium)]">
-                          {photo.description}
-                        </div>
-
-                        {/* Clear breakdown of Requerido vs Opcional clients */}
-                        {photo.applyScope !== "custom" ? (
-                          <div
-                            className={[
-                              "flex flex-wrap items-center gap-x-[16px] gap-y-[8px] pt-[2px]",
-                              !photo.enabled ? "opacity-55" : "",
-                            ].join(" ")}
-                          >
-                            <ClientChipGroup
-                              label={photo.allRequired ? "Requerido:" : "Opcional:"}
-                              tone={photo.allRequired ? "warning" : "default"}
-                              clients={[]}
-                              showAllLabel
-                            />
-                          </div>
-                        ) : (
-                          (summary.requiredClients.length > 0 ||
-                            summary.optionalClients.length > 0) && (
-                            <div
-                              className={[
-                                "flex flex-wrap items-center gap-x-[16px] gap-y-[8px] pt-[2px]",
-                                !photo.enabled ? "opacity-55" : "",
-                              ].join(" ")}
-                            >
-                              {summary.requiredClients.length > 0 && (
-                                <ClientChipGroup
-                                  label="Requerido:"
-                                  tone="warning"
-                                  clients={summary.requiredClients}
-                                  showAllLabel={
-                                    summary.isAllClients &&
-                                    summary.optionalClients.length === 0
-                                  }
-                                />
-                              )}
-
-                              {summary.optionalClients.length > 0 && (
-                                <ClientChipGroup
-                                  label="Opcional:"
-                                  tone="default"
-                                  clients={summary.optionalClients}
-                                  showAllLabel={
-                                    summary.isAllClients &&
-                                    summary.requiredClients.length === 0
-                                  }
-                                />
-                              )}
-                            </div>
-                          )
-                        )}
+                photos.map((photo) => (
+                  <div
+                    key={photo.id}
+                    className="bg-[var(--surface-secondary)] border-b border-[var(--border-default)] pl-[24px] sm:pl-[32px] pr-[16px] py-[16px] flex items-start sm:items-center justify-between gap-[12px]"
+                  >
+                    <div className="flex flex-col gap-[6px] flex-1 min-w-0">
+                      <div className="flex items-center gap-[8px] flex-wrap">
+                        <span className="text-[14px] leading-[18px] font-semibold text-[var(--text-high)]">
+                          {photo.title}
+                        </span>
                       </div>
 
-                      <div className="flex items-center gap-[8px] shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => onOpenEditPhoto(photo)}
-                          aria-label={`Configurar ${photo.title}`}
-                          title={`Configurar ${photo.title}`}
-                          className="go-focus w-[36px] h-[36px] rounded-[var(--radius-buttons)] bg-[var(--surface-paper)] border border-[var(--border-default)] hover:bg-[var(--surface-tertiary)] text-[var(--text-high)] inline-flex items-center justify-center transition-colors"
-                        >
-                          <Settings size={18} />
-                        </button>
-
-                        <Switch
-                          checked={photo.enabled}
-                          onChange={(val) =>
-                            onTogglePhotoEnabled(photo.id, val)
-                          }
-                          ariaLabel={`Activar ${photo.title}`}
-                        />
+                      <div className="text-[14px] leading-[18px] text-[var(--text-medium)]">
+                        {photo.description}
                       </div>
+
+                      <ClientRulesSummary
+                        rules={photo}
+                        dimmed={!photo.enabled}
+                        chipSurface="secondary"
+                      />
                     </div>
-                  );
-                })}
+
+                    <div className="flex items-center gap-[8px] shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => onOpenEditPhoto(photo)}
+                        aria-label={`Configurar ${photo.title}`}
+                        title={`Configurar ${photo.title}`}
+                        className="go-focus w-[36px] h-[36px] rounded-[var(--radius-buttons)] bg-[var(--surface-paper)] border border-[var(--border-default)] hover:bg-[var(--surface-tertiary)] text-[var(--text-high)] inline-flex items-center justify-center transition-colors"
+                      >
+                        <Settings size={18} />
+                      </button>
+
+                      <Switch
+                        checked={photo.enabled}
+                        onChange={(val) =>
+                          onTogglePhotoEnabled(photo.id, val)
+                        }
+                        ariaLabel={`Activar ${photo.title}`}
+                      />
+                    </div>
+                  </div>
+                ))}
 
               <SettingRow
                 title="Firma digital del receptor"
                 description="Foto se piden fotos puntuales y firma se pide firma digital en pantalla."
                 checked={delivery.firmaDigital}
+                rules={deliveryRules?.firmaDigital}
+                onConfigure={() =>
+                  onOpenConfigureDeliverySetting?.(
+                    "firmaDigital",
+                    "Firma digital del receptor"
+                  )
+                }
                 onChange={(val) => onToggleDeliveryField("firmaDigital", val)}
                 isLast
               />
@@ -401,48 +381,143 @@ function SettingRow({
   description,
   checked,
   onChange,
+  rules = null,
+  onConfigure = null,
   disabled = false,
   isLast = false,
 }) {
   return (
     <div
       className={[
-        "p-[16px] min-h-[72px] flex items-center justify-between gap-[12px] transition-opacity",
+        "p-[16px] min-h-[72px] flex items-start sm:items-center justify-between gap-[12px] transition-opacity",
         !isLast ? "border-b border-[var(--border-default)]" : "",
         disabled ? "opacity-50" : "",
       ].join(" ")}
     >
-      <div className="flex flex-col gap-[4px] flex-1 min-w-0">
+      <div className="flex flex-col gap-[6px] flex-1 min-w-0">
         <div className="text-[14px] leading-[18px] font-semibold text-[var(--text-high)]">
           {title}
         </div>
         <div className="text-[14px] leading-[18px] text-[var(--text-medium)]">
           {description}
         </div>
+        {rules && (
+          <ClientRulesSummary
+            rules={rules}
+            dimmed={!checked}
+            chipSurface="paper"
+          />
+        )}
       </div>
 
-      <Switch
-        checked={checked}
-        disabled={disabled}
-        onChange={onChange}
-        ariaLabel={title}
-      />
+      <div className="flex items-center gap-[8px] shrink-0">
+        {onConfigure && (
+          <button
+            type="button"
+            onClick={onConfigure}
+            aria-label={`Configurar ${title}`}
+            title={`Configurar ${title}`}
+            className="go-focus w-[36px] h-[36px] rounded-[var(--radius-buttons)] bg-[var(--surface-paper)] border border-[var(--border-default)] hover:bg-[var(--surface-secondary)] text-[var(--text-high)] inline-flex items-center justify-center transition-colors"
+          >
+            <Settings size={18} />
+          </button>
+        )}
+
+        <Switch
+          checked={checked}
+          disabled={disabled}
+          onChange={onChange}
+          ariaLabel={title}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Shared client requirement chip summary for both delivery settings and photo types. */
+function ClientRulesSummary({ rules, dimmed = false, chipSurface = "secondary" }) {
+  const summary = summarizeClientRules(rules?.clientRules);
+
+  if (rules?.applyScope !== "custom") {
+    return (
+      <div
+        className={[
+          "flex flex-wrap items-center gap-x-[16px] gap-y-[8px] pt-[2px]",
+          dimmed ? "opacity-55" : "",
+        ].join(" ")}
+      >
+        <ClientChipGroup
+          label={rules?.allRequired ? "Requerido:" : "Opcional:"}
+          tone={rules?.allRequired ? "warning" : "default"}
+          clients={[]}
+          showAllLabel
+          chipSurface={chipSurface}
+        />
+      </div>
+    );
+  }
+
+  if (
+    summary.requiredClients.length === 0 &&
+    summary.optionalClients.length === 0
+  ) {
+    return null;
+  }
+
+  return (
+    <div
+      className={[
+        "flex flex-wrap items-center gap-x-[16px] gap-y-[8px] pt-[2px]",
+        dimmed ? "opacity-55" : "",
+      ].join(" ")}
+    >
+      {summary.requiredClients.length > 0 && (
+        <ClientChipGroup
+          label="Requerido:"
+          tone="warning"
+          clients={summary.requiredClients}
+          showAllLabel={
+            summary.isAllClients && summary.optionalClients.length === 0
+          }
+          chipSurface={chipSurface}
+        />
+      )}
+
+      {summary.optionalClients.length > 0 && (
+        <ClientChipGroup
+          label="Opcional:"
+          tone="default"
+          clients={summary.optionalClients}
+          showAllLabel={
+            summary.isAllClients && summary.requiredClients.length === 0
+          }
+          chipSurface={chipSurface}
+        />
+      )}
     </div>
   );
 }
 
 /** Group of client chips prefixed by a separate requirement label. */
-function ClientChipGroup({ label, tone, clients, showAllLabel = false }) {
+function ClientChipGroup({
+  label,
+  tone,
+  clients,
+  showAllLabel = false,
+  chipSurface = "secondary",
+}) {
   return (
     <div className="inline-flex flex-wrap items-center gap-[6px]">
       <span className="text-[13px] leading-[18px] font-medium text-[var(--text-medium,#3e5060)]">
         {label}
       </span>
       {showAllLabel ? (
-        <DSChip tone={tone}>Todos los clientes</DSChip>
+        <DSChip tone={tone} surface={chipSurface}>
+          Todos los clientes
+        </DSChip>
       ) : (
         clients.map((client) => (
-          <DSChip key={client.id} tone={tone}>
+          <DSChip key={client.id} tone={tone} surface={chipSurface}>
             {client.name}
           </DSChip>
         ))
@@ -452,11 +527,15 @@ function ClientChipGroup({ label, tone, clients, showAllLabel = false }) {
 }
 
 /** Soft Chip styled after DS-MA-Go-Backoffice (24px height, 100px radius, 14px/18px Medium). */
-function DSChip({ tone = "default", children }) {
+function DSChip({ tone = "default", surface = "secondary", children }) {
+  const defaultBg =
+    surface === "paper"
+      ? "bg-[var(--surface-secondary,#f1f5f9)]"
+      : "bg-[var(--surface-tertiary,#e2e8f0)]";
   const toneClass =
     tone === "warning"
       ? "bg-[var(--warning-background,#fff3e6)] text-[var(--warning-text,#cc6d02)]"
-      : "bg-[var(--surface-tertiary,#e2e8f0)] text-[var(--text-medium,#3e5060)]";
+      : `${defaultBg} text-[var(--text-medium,#3e5060)]`;
 
   return (
     <span

@@ -132,6 +132,12 @@ export const INITIAL_CONFIG = {
     fotosEntregaEnabled: false,
     firmaDigital: false,
   },
+  deliveryRules: {
+    idReceptor: { applyScope: "all", allRequired: false, clientRules: {} },
+    notaOtros: { applyScope: "all", allRequired: false, clientRules: {} },
+    otpCode: { applyScope: "all", allRequired: false, clientRules: {} },
+    firmaDigital: { applyScope: "all", allRequired: false, clientRules: {} },
+  },
   photos: INITIAL_BUILT_IN_PHOTOS,
   notDelivered: {
     motivo: true,
@@ -216,4 +222,14 @@ export function areClientRulesEqual(a = {}, b = {}) {
     }
   }
   return true;
+}
+
+export function areScopeRulesEqual(prev = {}, next = {}) {
+  const prevScope = prev.applyScope || "all";
+  const nextScope = next.applyScope || "all";
+  if (prevScope !== nextScope) return false;
+  if (nextScope === "all") {
+    return Boolean(prev.allRequired) === Boolean(next.allRequired);
+  }
+  return areClientRulesEqual(prev.clientRules, next.clientRules);
 }
