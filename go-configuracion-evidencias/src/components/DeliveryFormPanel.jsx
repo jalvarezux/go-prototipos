@@ -191,15 +191,17 @@ export default function DeliveryFormPanel({
                     </div>
 
                     <div className="flex items-center gap-[8px] shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => onOpenEditPhoto(photo)}
-                        aria-label={`Configurar ${photo.title}`}
-                        title={`Configurar ${photo.title}`}
-                        className="go-focus w-[36px] h-[36px] rounded-[var(--radius-buttons)] bg-[var(--surface-paper)] border border-[var(--border-default)] hover:bg-[var(--surface-tertiary)] text-[var(--text-high)] inline-flex items-center justify-center transition-colors"
-                      >
-                        <Settings size={18} />
-                      </button>
+                      {photo.enabled && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenEditPhoto(photo)}
+                          aria-label={`Configurar ${photo.title}`}
+                          title={`Configurar ${photo.title}`}
+                          className="go-focus w-[36px] h-[36px] rounded-[var(--radius-buttons)] bg-[var(--surface-paper)] border border-[var(--border-default)] hover:bg-[var(--surface-tertiary)] text-[var(--text-high)] inline-flex items-center justify-center transition-colors"
+                        >
+                          <Settings size={18} />
+                        </button>
+                      )}
 
                       <Switch
                         checked={photo.enabled}
@@ -411,7 +413,7 @@ function SettingRow({
       </div>
 
       <div className="flex items-center gap-[8px] shrink-0">
-        {onConfigure && (
+        {checked && onConfigure && (
           <button
             type="button"
             onClick={onConfigure}
