@@ -4,11 +4,11 @@ Repositorio de prototipos interactivos publicados automáticamente con **GitHub 
 
 ## Prototipos disponibles
 
-- **Índice general**: https://jesus-ux-design.github.io/go-prototipos/
-- **Configuración · Fotos de entrega**: https://jesus-ux-design.github.io/go-prototipos/go-configuracion-evidencias/
-- **Control de manifiestos**: https://jesus-ux-design.github.io/go-prototipos/go-control-manifiestos/
-- **Control de carga y Reverificación**: https://jesus-ux-design.github.io/go-prototipos/go-reverificacion/
-- **Notificaciones WhatsApp por País**: https://jesus-ux-design.github.io/go-prototipos/go-whatsapp-notificaciones/
+- **Índice general**: https://jalvarezux.github.io/go-prototipos/
+- **Configuración · Fotos de entrega**: https://jalvarezux.github.io/go-prototipos/go-configuracion-evidencias/
+- **Control de manifiestos**: https://jalvarezux.github.io/go-prototipos/go-control-manifiestos/
+- **Control de carga y Reverificación**: https://jalvarezux.github.io/go-prototipos/go-reverificacion/
+- **Notificaciones WhatsApp por País**: https://jalvarezux.github.io/go-prototipos/go-whatsapp-notificaciones/
 
 ## Cómo agregar un nuevo prototipo
 
